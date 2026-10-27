@@ -45,6 +45,7 @@
 
       nixosConfigurations = {
         thinkpad = mkHost "thinkpad" { };
+        zeph14 = mkHost "zeph14" { };
       };
     };
 }

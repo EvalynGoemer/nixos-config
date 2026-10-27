@@ -5,7 +5,7 @@
 }:
 {
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
     loader = {
       efi.canTouchEfiVariables = true;
@@ -59,6 +59,11 @@
     enableSSHSupport = true;
   };
 
+  users.groups.shadow = { };
+  systemd.tmpfiles.rules = [
+    "z /etc/shadow 0640 root shadow -"
+  ];
+
   security = {
     sudo.enable = false;
     polkit.enable = true; # run0
@@ -73,10 +78,14 @@
       su.setuid = lib.mkForce false;
       sg.setuid = lib.mkForce false;
       passwd.setuid = lib.mkForce false;
-      unix_chkpwd.setuid = lib.mkForce false;
       newgrp.setuid = lib.mkForce false;
       newgidmap.setuid = lib.mkForce false;
       newuidmap.setuid = lib.mkForce false;
+      unix_chkpwd = {
+        group = lib.mkForce "shadow";
+        setuid = lib.mkForce false;
+        setgid = true;
+      };
     };
   };
 
