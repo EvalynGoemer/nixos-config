@@ -46,6 +46,13 @@
       nixosConfigurations = {
         thinkpad = mkHost "thinkpad" { };
         zeph14 = mkHost "zeph14" { };
+        boss = mkHost "boss" {
+          extraModules = [
+            ./module/desktop
+            ./module/development
+          ];
+          users = [ "nana" ];
+        };
       };
     };
 }
