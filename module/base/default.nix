@@ -31,7 +31,10 @@
     fastfetch
     e2fsprogs
     libfido2
+    pciutils
+    usbutils
     openssh
+    ripgrep
     sbctl
     micro
     btop
@@ -40,6 +43,7 @@
     wget
     curl
     git
+    fzf
   ];
 
   programs.zsh = {
