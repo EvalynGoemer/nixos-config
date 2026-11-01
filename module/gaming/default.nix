@@ -8,9 +8,9 @@
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
-      package = pkgs.steam.override {
-        extraPkgs = pkgs': with pkgs'; [ kdePackages.breeze ];
-      };
+      extraPackages = with pkgs; [
+        kdePackages.breeze
+      ];
       extraCompatPackages = with pkgs; [
         proton-ge-bin
       ];
@@ -21,6 +21,7 @@
   hardware.graphics.enable32Bit = true;
 
   environment.systemPackages = with pkgs; [
+    prismlauncher
     steam-run
   ];
 

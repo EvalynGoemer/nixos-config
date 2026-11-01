@@ -44,6 +44,7 @@
 
     # misc
     qemu_full
+    onefetch
     valgrind
     picocom
     nodejs

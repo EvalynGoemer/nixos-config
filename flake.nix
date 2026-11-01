@@ -44,6 +44,7 @@
       formatter = nixpkgs.lib.genAttrs systems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
       nixosConfigurations = {
+        z3desktop = mkHost "z3desktop" { };
         thinkpad = mkHost "thinkpad" { };
         zeph14 = mkHost "zeph14" { };
         boss = mkHost "boss" {
