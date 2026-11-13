@@ -9,6 +9,9 @@
   boot = {
     kernelPackages = pkgs.linuxPackages;
     loader.limine.secureBoot.enable = true;
+    kernelParams = [
+      "tsc=reliable"
+    ];
   };
 
   services.xserver.videoDrivers = [

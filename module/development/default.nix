@@ -49,6 +49,7 @@
     picocom
     nodejs
     bear
+    lldb
     gdb
     jq
   ];
