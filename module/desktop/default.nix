@@ -38,6 +38,8 @@
     })
   ];
 
+  programs.kde-pim.enable = false;
+
   programs.firefox = {
     enable = true;
     policies = {
@@ -59,5 +61,8 @@
     graphics.enable = true;
   };
 
-  nixpkgs.config.allowUnfreePackages = [ "discord" ];
+  nixpkgs.config.allowUnfreePackages = [
+    "discord"
+    "discord-unwrapped"
+  ];
 }

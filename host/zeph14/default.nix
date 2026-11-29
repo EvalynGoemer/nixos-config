@@ -7,7 +7,6 @@
   imports = [ ./hardware-configuration.nix ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages;
     loader.limine.secureBoot.enable = true;
     kernelParams = [
       "tsc=reliable"

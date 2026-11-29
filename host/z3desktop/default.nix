@@ -1,10 +1,7 @@
 _: {
   imports = [ ./hardware-configuration.nix ];
 
-  boot = {
-    tmp.useTmpfs = true;
-    loader.limine.secureBoot.enable = true;
-  };
+  boot.loader.limine.secureBoot.enable = true;
 
   networking.extraHosts = ''
     192.168.1.224 evalyngoemer.com

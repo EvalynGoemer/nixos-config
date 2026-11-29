@@ -6,7 +6,7 @@
 {
   boot = {
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-
+    tmp.useTmpfs = lib.mkDefault true;
     loader = {
       efi.canTouchEfiVariables = true;
 
@@ -73,7 +73,6 @@
     polkit.enable = true; # run0
 
     wrappers = {
-      fusermount.setuid = lib.mkForce false;
       fusermount3.setuid = lib.mkForce false;
       chsh.setuid = lib.mkForce false;
       mount.setuid = lib.mkForce false;
