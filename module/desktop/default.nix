@@ -20,6 +20,7 @@
     systemPackages = with pkgs; [
       tesseract # ocr for spectacle
       discord
+      waypipe
       ffmpeg
       yt-dlp
       vlc
