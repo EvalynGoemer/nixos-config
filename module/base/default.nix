@@ -63,6 +63,8 @@
     enableSSHSupport = true;
   };
 
+  programs.fuse.enable = true;
+
   users.groups.shadow = { };
   systemd.tmpfiles.rules = [
     "z /etc/shadow 0640 root shadow -"

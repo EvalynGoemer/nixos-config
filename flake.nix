@@ -47,6 +47,11 @@
         z3desktop = mkHost "z3desktop" { };
         thinkpad = mkHost "thinkpad" { };
         zeph14 = mkHost "zeph14" { };
+
+        n100minipc = mkHost "n100minipc" {
+          extraModules = [ ./module/server ];
+        };
+
         boss = mkHost "boss" {
           extraModules = [
             ./module/desktop

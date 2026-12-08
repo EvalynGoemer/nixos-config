@@ -22,11 +22,11 @@
 
   services.kmscon = {
     enable = true;
-    hwRender = true;
-    extraConfig = ''
-      font-size=13
-      font-name=JetBrainsMono Nerd Font
-    '';
+    config = {
+      font-size = 13;
+      font-name = "JetBrainsMono Nerd Font";
+      hwaccel = true;
+    };
   };
 
   hardware.graphics.enable = true;
