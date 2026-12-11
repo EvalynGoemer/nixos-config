@@ -48,7 +48,13 @@
         thinkpad = mkHost "thinkpad" { };
         zeph14 = mkHost "zeph14" { };
 
+        haswellsrv = mkHost "haswellsrv" {
+          extraModules = [ ./module/server ];
+        };
         n100minipc = mkHost "n100minipc" {
+          extraModules = [ ./module/server ];
+        };
+        n150minipc = mkHost "n150minipc" {
           extraModules = [ ./module/server ];
         };
 

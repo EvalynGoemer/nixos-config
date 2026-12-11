@@ -23,9 +23,9 @@
   services.kmscon = {
     enable = true;
     config = {
-      font-size = 13;
-      font-name = "JetBrainsMono Nerd Font";
       hwaccel = true;
+      font-size = 16;
+      font-name = "JetBrainsMono Nerd Font";
     };
   };
 
