@@ -24,6 +24,7 @@ in
     kernelPackages = latestZfsKernelPackage;
     supportedFilesystems = [ "zfs" ];
     zfs.extraPools = [ "zfs" ];
+    kernel.sysctl."net.ipv6.conf.enp2s0.autoconf" = 0;
     loader.limine.secureBoot.enable = false;
   };
 
@@ -31,13 +32,36 @@ in
     copyparty-most
   ];
 
-  # http(s)
-  networking.firewall = {
-    allowedTCPPorts = [
-      80
-      443
+  networking = {
+    useDHCP = false;
+    defaultGateway = "192.168.1.254";
+    nameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
     ];
-    allowedUDPPorts = [ 443 ];
+
+    /*nixfmt:disable*/
+    interfaces.enp2s0 = {
+      useDHCP = false;
+      ipv4.addresses = [{
+        address = "192.168.1.69";
+        prefixLength = 24;
+      }];
+      ipv6.addresses = [{
+        address = "2600:1700:1950:7530::69";
+        prefixLength = 64;
+      }];
+    };
+    /*nixfmt:enable*/
+
+    # http(s)
+    firewall = {
+      allowedTCPPorts = [
+        80
+        443
+      ];
+      allowedUDPPorts = [ 443 ];
+    };
   };
 
   # caddy
