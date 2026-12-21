@@ -45,7 +45,7 @@ http://evalyngoemer.com:3000, http://www.evalyngoemer.com:3000 {
 
 # restricted subdomains
 bitwarden.evalyngoemer.com {
-  @allowed remote_ip 127.0.0.1 ::1 10.22.22.0/24 10.66.66.0/24 fd82:42fd:cfd9:f032::/64
+  @allowed remote_ip 127.0.0.1 ::1 10.22.22.0/24 10.66.66.0/24 2600:1700:1d10:ce60::/60
   import block_bots
 
   handle @allowed {
@@ -60,7 +60,7 @@ bitwarden.evalyngoemer.com {
 }
 
 image.evalyngoemer.com {
-  @allowed remote_ip 127.0.0.1 ::1 10.22.22.0/24 10.66.66.0/24 fd82:42fd:cfd9:f032::/64
+  @allowed remote_ip 127.0.0.1 ::1 10.22.22.0/24 10.66.66.0/24 2600:1700:1d10:ce60::/60
   import block_bots
 
   handle @allowed {
