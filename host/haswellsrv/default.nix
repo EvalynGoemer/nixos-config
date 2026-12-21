@@ -165,7 +165,16 @@ in
   services.cron = {
     enable = true;
     systemCronJobs = [
-      "PATH=${pkgs.lib.makeBinPath [ pkgs.zfs pkgs.smartmontools pkgs.jq pkgs.curl pkgs.gnugrep pkgs.coreutils ]}"
+      "PATH=${
+        pkgs.lib.makeBinPath [
+          pkgs.zfs
+          pkgs.smartmontools
+          pkgs.jq
+          pkgs.curl
+          pkgs.gnugrep
+          pkgs.coreutils
+        ]
+      }"
       "0 *  * * * root /opt/scripts/zfs-discord-alert.sh >/dev/null 2>&1"
       "0 *  * * * root /opt/scripts/smart-discord-alert.sh >/dev/null 2>&1"
       "0 0  * * 0 root /opt/scripts/zfs-discord-alert.sh --all >/dev/null 2>&1"
