@@ -167,6 +167,7 @@ in
 
       security.PASSWORD_HASH_ALGO = "argon2";
       quota.ENABLED = true;
+      actions.ENABLED = false;
       "quota.default".TOTAL = "10G";
       "git.timeout".MIGRATE = 6000;
     };

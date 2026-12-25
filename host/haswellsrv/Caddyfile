@@ -35,9 +35,7 @@ http://media.evalyngoemer.com:3000 {
 }
 http://files.evalyngoemer.com:3000 {
   reverse_proxy localhost:8086 {
-    header_up Host {host}
-    header_up X-Real-IP {remote_host}
-    header_up X-Forwarded-For {remote_host}
+    header_up X-Forwarded-For {header.X-Real-IP}
     header_up X-Forwarded-Proto https
   }
 }

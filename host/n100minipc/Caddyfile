@@ -20,10 +20,22 @@ matrix.evalyngoemer.com, matrix.evalyngoemer.com:8448 {
   import block_bots
 
   handle /_matrix/* {
-    reverse_proxy 127.0.0.1:8558
+    reverse_proxy localhost:8558
+  }
+
+  handle /_tuwunel/sso/callback/* {
+    reverse_proxy localhost:8558
+  }
+
+  handle /mautrix-discord/avatar/* {
+    reverse_proxy localhost:29334
   }
 
   reverse_proxy localhost:8668
+}
+
+sso.evalyngoemer.com {
+  reverse_proxy 127.0.0.1:1411
 }
 
 # protected domains
