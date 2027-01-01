@@ -79,6 +79,13 @@ in
       BIND = ":2000";
       DIFFICULTY = 4;
     };
+    policy.extraBots = [
+      {
+        name = "allow discord";
+        action = "ALLOW";
+        remote_addresses_url = "https://cdn.discordapp.com/ipranges/discord.json";
+      }
+    ];
   };
 
   # copyparty
